@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  color: white;
+  position: relative;
+  top: 20%;
+  animation: popIn 1.2s ease forwards;
+  padding: 20px;
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.5rem;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  margin-bottom: 25px;
+}
+
+button {
+  padding: 14px 35px;
+  border-radius: 40px;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin: 10px;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+}
+
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+}
+
+#noBtn {
+  background: #ffffff;
+  color: #ff4d6d;
+  position: absolute;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+@keyframes popIn {
+  from {transform: scale(0); opacity: 0;}
+  to {transform: scale(1); opacity: 1;}
+}
+
+/* hearts */
+.heart {
+  position: fixed;
+  top: -20px;
+  font-size: 1.5rem;
+  animation: fall linear forwards;
+}
+
+/* cats */
+.cat {
+  position: fixed;
+  top: -50px;
+  font-size: 2rem;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {transform: translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Hey babe 💖</h1>
+  <h1>Will you be my Valentine? 🌹</h1>
+
+  <button id="yesBtn" onclick="yesClicked()">YES 😻</button>
+  <button id="noBtn" onmouseover="runAway()">NO 🙈</button>
+</div>
+
+<script>
+/* Floating hearts */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 500);
+
+/* NO button runs away */
+function runAway() {
+  const noBtn = document.getElementById("noBtn");
+  noBtn.style.left = Math.random() * 80 + "vw";
+  noBtn.style.top = Math.random() * 80 + "vh";
+}
+
+/* YES clicked */
+function yesClicked() {
+  for (let i = 0; i < 80; i++) {
+    const cat = document.createElement("div");
+    cat.className = "cat";
+    cat.innerText = "😺";
+    cat.style.left = Math.random() * 100 + "vw";
+    cat.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(cat);
+    setTimeout(() => cat.remove(), 5000);
+  }
+
+  setTimeout(() => {
+    window.location.href =
+      "https://wa.me/919152009271?text=YES!! 😻💖 I will be your Valentine 💐";
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
